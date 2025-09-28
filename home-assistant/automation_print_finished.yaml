@@ -1,0 +1,33 @@
+alias: 3D Druck fertig
+description: ""
+triggers:
+  - device_id: 37ba27c6fa71da19fdbfa6768483ca86
+    domain: bambu_lab
+    type: event_print_finished
+    trigger: device
+conditions: []
+actions:
+  - data:
+      message: Druck fertig
+      data:
+        entity_id: camera.a1_cam
+    action: notify.mobile_app_megatron
+  - action: shell_command.do_timelapse
+    metadata: {}
+    data: {}
+  - metadata: {}
+    data:
+      cache: true
+      media_player_entity_id: media_player.sonos
+      message: 3 D Druck ist fertig
+    target:
+      entity_id:
+        - tts.piper
+    enabled: false
+    action: tts.speak
+  - metadata: {}
+    data: {}
+    target:
+      device_id: 37ba27c6fa71da19fdbfa6768483ca86
+    action: light.turn_off
+mode: single

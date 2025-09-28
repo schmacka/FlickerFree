@@ -1,0 +1,23 @@
+alias: A1 Timelapse by Trigger
+description: ""
+triggers:
+  - trigger: state
+    entity_id:
+      - binary_sensor.minitrigger_timelapse_trigger
+    to: "on"
+conditions: []
+actions:
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 0
+      milliseconds: 500
+  - action: camera.snapshot
+    metadata: {}
+    data:
+      filename: >-
+        /media/snapshots/{{states('sensor.a1_task_name')[:-6].replace('.', '_')
+        }}/{{now().strftime("%Y%m%d-%H%M%S") }}.jpg
+    target:
+      device_id: 950b4ad2863188ddddd95c3cdda2cccd
+mode: single

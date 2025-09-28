@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /a \"C:\\Users\\sebas\\OneDrive\\porcus3D\\Timelapse\\TimeLapser\")",
+      "Bash(cat:*)",
+      "Read(/C:\\Users\\sebas\\OneDrive\\porcus3D\\Timelapse/**)",
+      "Bash(mkdir:*)",
+      "Bash(move automation_*.yaml automation)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

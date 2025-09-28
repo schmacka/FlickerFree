@@ -1,0 +1,46 @@
+# Image Filter Configuration
+# Configuration file for the TimeLapse Image Filter system
+
+detection:
+  # Edge detection parameters for build plate detection
+  edge_threshold_low: 20          # Lower threshold for Canny edge detection (very sensitive)
+  edge_threshold_high: 80         # Upper threshold for Canny edge detection (very sensitive)
+  blur_kernel_size: 3             # Gaussian blur kernel size (less blur for better edge detection)
+  
+  # Build plate contour filtering
+  min_plate_area: 1000            # Minimum area in pixels for valid build plate (much lower)
+  max_aspect_ratio: 5.0           # Maximum width/height ratio for build plate rectangle (very lenient)
+
+filtering:
+  # Position tolerance settings
+  position_tolerance_pixels: 30   # Maximum allowed position deviation in pixels (stricter)
+  rotation_tolerance_degrees: 10  # Maximum allowed rotation deviation in degrees (stricter)
+  confidence_threshold: 0.05      # Minimum confidence score to include image in analysis (very low)
+  outlier_std_multiplier: 1.5     # Standard deviation multiplier for outlier detection (more aggressive)
+
+output:
+  # File handling options
+  backup_filtered_images: true    # Move filtered images to separate folder instead of deleting
+  filtered_folder_suffix: "_filtered"  # Suffix for filtered images folder
+  generate_report: true           # Generate JSON report with filtering statistics
+  verbose_logging: false          # Enable detailed debug logging
+
+# Example usage configurations for different scenarios:
+
+# Conservative filtering (keep more images, filter only obvious problems):
+# filtering:
+#   position_tolerance_pixels: 100
+#   rotation_tolerance_degrees: 25
+#   outlier_std_multiplier: 3.0
+
+# Aggressive filtering (stricter quality control):
+# filtering:
+#   position_tolerance_pixels: 30
+#   rotation_tolerance_degrees: 10
+#   outlier_std_multiplier: 1.5
+
+# High-quality detection (more sensitive edge detection):
+# detection:
+#   edge_threshold_low: 30
+#   edge_threshold_high: 100
+#   blur_kernel_size: 3
